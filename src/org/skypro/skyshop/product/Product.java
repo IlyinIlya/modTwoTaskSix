@@ -6,7 +6,7 @@ public abstract class Product implements Searchable {
     private final String name;
 
     public Product(String name) {
-        if (name == null | name.isBlank()) {
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название не может быть пустым");
         }
         this.name = name;

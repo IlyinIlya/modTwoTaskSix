@@ -2,20 +2,17 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
 public class ProductBasket {
-    //Basket contains 5 items
-    private final Product[] products = new Product[5];
+    // Basket contains a list of products
+    private final List<Product> products = new LinkedList<>();
 
     //Method for adding a product to the basket
     public void addProduct(Product product) {
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] == null) {
-                products[i] = product;
-                return;
-            }
-        }
-        //no free cells = message
-        System.out.println("Невозможно добавить продукт");
+        products.add(product);
     }
 
     //Method for obtaining the total basket cost
@@ -71,8 +68,20 @@ public class ProductBasket {
 
     //Method for clearing the basket
     public void clearBasket() {
-        for (int i = 0; i < products.length; i++) {
-            products[i] = null;
+        products.clear();
+    }
+
+    public List <Product> basketRemoveProductByName (String name) {
+        List <Product> basketItemsRemove = new LinkedList<>();
+        Iterator<Product> iterator = products.iterator();
+
+        while (iterator.hasNext()) {
+            Product product = iterator.next();
+            if (product != null && product.getName().equals(name)) {
+                basketItemsRemove.add(product);
+                iterator.remove();
+            }
         }
+        return basketItemsRemove;
     }
 }
