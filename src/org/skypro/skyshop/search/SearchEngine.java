@@ -1,35 +1,26 @@
 package org.skypro.skyshop.search;
 
 import org.skypro.skyshop.exceptions.BestResultNotFound;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 public class SearchEngine {
-    private final Searchable[] searchables;
+    private final List <Searchable> searchables;
 
     public SearchEngine(int iSize) {
-        searchables = new Searchable[iSize];
+        searchables = new LinkedList<>();
     }
 
     public void add(Searchable searchable) {
-        for (int i = 0; i < searchables.length; i++) {
-            if (searchables[i] == null) {
-                searchables[i] = searchable;
-                break;
-            }
-        }
+        searchables.add(searchable);
     }
 
-    public Searchable[] search(String searchTerm) {
-        Searchable[] elements = new Searchable[5];
-        int iElements = 0;
-
+    public List <Searchable> search(String searchTerm) {
+        List <Searchable> elements = new ArrayList<>();
         for (Searchable searchable : searchables) {
             if (searchable != null && searchable.getSearchTerm().toLowerCase().contains(searchTerm.toLowerCase())) {
-                elements[iElements] = searchable;
-                iElements++;
-
-                if (iElements == 5) {
-                    break;
-                }
+                elements.add(searchable);
             }
         }
         return elements;
@@ -66,4 +57,5 @@ public class SearchEngine {
         }
         return mostEqualElement;
     }
+
 }

@@ -10,6 +10,8 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
         System.out.println("Shop Application");
@@ -28,8 +30,6 @@ public class App {
         basket.addProduct(product3);
         basket.addProduct(product4);
         basket.addProduct(product5);
-
-        //Adding product to a full basket (no free space)
         basket.addProduct(product6);
 
         //Printing a basket (few products)
@@ -44,11 +44,37 @@ public class App {
         //Searching product is not in the basket
         System.out.println("Ремень в корзине?: " + basket.checkProductName("Ремень"));
 
+        System.out.println("===========================================================");
+
+        //Remove product from basket
+        List<Product> basketItemsRemove = basket.basketRemoveProductByName("Рубашка");
+
+        //Show removed product from basket
+        System.out.println("Удалили: " + basketItemsRemove);
+
+        //Printing basket
+        System.out.println("\nСейчас в корзине:");
+        basket.printBasketContents();
+
+        //Removing product which not in the list
+        String productName = "Свитер";
+        List<Product> basketNoItemsRemove = basket.basketRemoveProductByName(productName);
+
+        //Checking for empty list
+
+        if (basketNoItemsRemove.isEmpty()) {
+            System.out.println("Список пуст: '" + productName + "' не в списке" );
+        }
+
+        //Printing basket
+        System.out.println("\nСейчас в корзине:");
+        basket.printBasketContents();
+
         //Clean the basket
         basket.clearBasket();
 
         //Printing empty basket
-        System.out.println("Сейчас в корзине:");
+        System.out.println("\nСейчас в корзине:");
         basket.printBasketContents();
 
         //Total cost (empty basket)
@@ -76,24 +102,24 @@ public class App {
         searchEngine.add(article3);
         searchEngine.add(article4);
 
-        Searchable[] result1 = searchEngine.search("футболка");
-        System.out.println("\n По запроссу 'футболка' найдено:");
+        List <Searchable> result1 = searchEngine.search("футболка");
+        System.out.println("\nПо запросу 'футболка' найдено:");
         for (Searchable resault : result1) {
             if (resault != null) {
                 System.out.println(resault.getStringRepresentation());
             }
         }
 
-        Searchable[] result2 = searchEngine.search("Шорты и");
-        System.out.println("\n По запроссу 'Шорты и' найдено:");
+        List <Searchable> result2 = searchEngine.search("Шорты");
+        System.out.println("\nПо запроссу 'Шорты' найдено:");
         for (Searchable resault : result2) {
             if (resault != null) {
                 System.out.println(resault.getStringRepresentation());
             }
         }
 
-        Searchable[] result3 = searchEngine.search("рубашка");
-        System.out.println("\n По запроссу 'рубашка' найдено:");
+        List <Searchable> result3 = searchEngine.search("рубашка");
+        System.out.println("\nПо запроссу 'рубашка' найдено:");
         for (Searchable resault : result3) {
             if (resault != null) {
                 System.out.println(resault.getStringRepresentation());
